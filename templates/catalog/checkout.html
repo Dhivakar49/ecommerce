@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h1 class="mb-3">
+            <i class="fas fa-credit-card"></i> Checkout
+        </h1>
+        <!-- Progress Steps -->
+        <div class="d-flex justify-content-between mb-4">
+            <div class="text-center flex-fill">
+                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="mt-2 small">Cart</div>
+            </div>
+            <div class="flex-fill d-flex align-items-center">
+                <div class="border-top border-success w-100"></div>
+            </div>
+            <div class="text-center flex-fill">
+                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="mt-2 small fw-bold">Checkout</div>
+            </div>
+            <div class="flex-fill d-flex align-items-center">
+                <div class="border-top border-secondary w-100"></div>
+            </div>
+            <div class="text-center flex-fill">
+                <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="mt-2 small text-muted">Complete</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="" method="POST">
+    {% csrf_token %}
+    <div class="row">
+        <!-- Billing Information -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user"></i> Billing Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">
+                                <i class="fas fa-user-circle"></i> Full Name *
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="name" 
+                                   name="name" 
+                                   placeholder="John Doe" 
+                                   required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   id="email" 
+                                   name="email" 
+                                   placeholder="john@example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">
+                                <i class="fas fa-phone"></i> Phone Number *
+                            </label>
+                            <input type="tel" 
+                                   class="form-control" 
+                                   id="phone" 
+                                   name="phone" 
+                                   placeholder="+1 234 567 8900" 
+                                   required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="city" class="form-label">
+                                <i class="fas fa-city"></i> City
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="city" 
+                                   name="city" 
+                                   placeholder="New York">
+                        </div>
+                        <div class="col-12">
+                            <label for="address" class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> Street Address *
+                            </label>
+                            <textarea class="form-control" 
+                                      id="address" 
+                                      name="address" 
+                                      rows="3" 
+                                      placeholder="123 Main Street, Apt 4B" 
+                                      required></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="postal_code" class="form-label">
+                                <i class="fas fa-mail-bulk"></i> Postal Code
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="postal_code" 
+                                   name="postal_code" 
+                                   placeholder="10001">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4 sticky-top" style="top: 20px;">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-receipt"></i> Order Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        {% for item in cart_items %}
+                        <div class="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0 small">{{ item.product.name }}</h6>
+                                <small class="text-muted">Qty: {{ item.quantity }}</small>
+                            </div>
+                            <span class="text-end small">${{ item.subtotal }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="border-top pt-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal:</span>
+                            <strong>${{ total }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Shipping:</span>
+                            <strong class="text-success">FREE</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Tax:</span>
+                            <strong>$0.00</strong>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5>Total:</h5>
+                            <h5 class="text-success">${{ total }}</h5>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-check-circle"></i> Place Order
+                        </button>
+                        <a href="{% url 'cart_view' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Cart
+                        </a>
+                    </div>
+
+                    <div class="mt-3 text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-lock"></i> Secure Checkout
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">
+                        <i class="fas fa-shield-alt text-success"></i> Safe & Secure
+                    </h6>
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-1">
+                            <i class="fas fa-check text-success"></i> SSL Encrypted
+                        </li>
+                        <li class="mb-1">
+                            <i class="fas fa-check text-success"></i> Money-Back Guarantee
+                        </li>
+                        <li class="mb-1">
+                            <i class="fas fa-check text-success"></i> 24/7 Support
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}
